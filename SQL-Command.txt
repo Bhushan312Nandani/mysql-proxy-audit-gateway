@@ -1,0 +1,120 @@
+To clean all Tables
+
+{
+  "query": "CLEAN PendingRequests",
+  "headers": {
+    "X-Admin-Secret": "IamTheAdmin"
+  }
+}
+
+{
+  "query": "CLEAN Interns",
+  "headers": {
+    "X-Admin-Secret": "IamTheAdmin"
+  }
+}
+
+
+
+
+
+
+Insert command directly.
+
+
+{
+  "query": "INSERT INTO Interns (name, role, email) VALUES ('Alex Smith', 'Intern', 'alex@decodelabs.tech')",
+	"headers": {
+    "X-Admin-Secret": "IamTheAdmin"
+  }
+}
+
+
+{
+  "query": "INSERT INTO Interns (name, role, email) VALUES ('Sarah Admin', 'Lead', 'sarah@decodelabs.tech')",
+	"headers": {
+    "X-Admin-Secret": "IamTheAdmin"
+  }
+}
+
+
+
+
+{
+  "query": "INSERT INTO Interns (name, role, email) VALUES ('Emily Davis', 'Data Intern', 'emily@decodelabs.tech')",
+  "headers": {
+    "X-Admin-Secret": "IamTheAdmin"
+  }
+}
+
+
+
+
+
+{
+  "query": "INSERT INTO Interns (name, role, email) VALUES ('Michael Chang', 'Dev Intern', 'michael@decodelabs.tech')",
+  "requested_by": "michael_user"
+}
+
+
+
+{
+  "query": "INSERT INTO Interns (name, role, email) VALUES ('Jessica Taylor', 'UI/UX Intern', 'jessica@decodelabs.tech')",
+  "requested_by": "jessica_user"
+}
+
+
+
+
+
+-- Check production table
+SELECT * FROM Interns;
+
+-- Check if the proxy captured the intern's request
+SELECT * FROM PendingRequests;
+
+-- A quick manual insert to ensure your workbench connection has write access
+INSERT INTO Interns (name, role, email) 
+VALUES ('Manual Entry', 'Tester', 'test@example.com');
+
+
+INSERT INTO PendingRequests 
+(action_type, target_table, payload, status, requested_by, created_at)
+VALUES 
+('UPDATE', 'Interns', '{"raw_sql": "UPDATE Interns SET role = Lead..."}', 'EXECUTED', 'admin_user', NOW());
+
+
+
+
+$headers = @{
+    "X-Admin-Secret" = "IamTheAdmin"
+    "Content-Type"  = "application/json"
+}
+
+$body = @{
+    "query" = "INSERT INTO Interns (name, role, email) VALUES ('Alice Admin', 'Lead', 'alice@decodelabs.tech')"
+} | ConvertTo-Json
+
+Invoke-WebRequest -Uri "LAMBDA API GATEWAY URL HERE" `
+  -Method POST `
+  -Headers $headers `
+  -Body $body
+# EXPECTED: 200 OK - Check Interns table to see Alice Admin added.
+
+
+
+
+$body = @{
+    "query" = "INSERT INTO Interns (name, role, email) VALUES ('John User', 'Staff', 'john@decodelabs.tech')",
+    "requested_by" = "standard_user"
+} | ConvertTo-Json
+
+Invoke-WebRequest -Uri "LAMBDA API GATEWAY URL HERE" `
+  -Method POST `
+  -Headers $headers `
+  -Body $body
+# EXPECTED: 202 PENDING - Check PendingRequests table to see this logged.
+
+
+
+Everything Works fine ! .. security + Delete Requests + malicious attacks.

@@ -1,0 +1,77 @@
+{
+	"Version": "2012-10-17",
+	"Statement": [
+		{
+			"Sid": "VisualEditor0",
+			"Effect": "Allow",
+			"Action": "iam:PassRole",
+			"Resource": "arn:aws:iam::ID_For_AWS_Account:role/*",
+			"Condition": {
+				"StringEquals": {
+					"iam:PassedToService": "lambda.amazonaws.com"
+				}
+			}
+		},
+		{
+			"Sid": "VisualEditor1",
+			"Effect": "Allow",
+			"Action": "iam:CreateServiceLinkedRole",
+			"Resource": "arn:aws:iam::ID_For_AWS_Account:role/aws-service-role/rds.amazonaws.com/AWSServiceRoleForRDS",
+			"Condition": {
+				"StringEquals": {
+					"iam:AWSServiceName": "rds.amazonaws.com"
+				}
+			}
+		},
+		{
+			"Sid": "SecureAPIGatewayRestApiAccess",
+			"Effect": "Allow",
+			"Action": [
+				"apigateway:GET",
+				"apigateway:POST",
+				"apigateway:PUT",
+				"apigateway:DELETE",
+				"apigateway:PATCH"
+			],
+			"Resource": [
+				"arn:aws:apigateway:us-east-1::/restapis",
+				"arn:aws:apigateway:us-east-1::/restapis/*"
+			]
+		},
+		{
+			"Sid": "AllowConsoleSystemReads",
+			"Effect": "Allow",
+			"Action": [
+				"apigateway:GET"
+			],
+			"Resource": [
+				"arn:aws:apigateway:us-east-1::/*"
+			]
+		},
+		{
+			"Sid": "VisualEditor2",
+			"Effect": "Allow",
+			"Action": [
+				"iam:ListPolicies",
+				"iam:GetRole",
+				"cloudshell:*",
+				"rds:*",
+				"iam:GetPolicy",
+				"s3:*",
+				"lambda:GetLayerVersion",
+				"iam:ListRoles",
+				"iam:CreateRole",
+				"iam:AttachRolePolicy",
+				"iam:PutRolePolicy",
+				"iam:CreatePolicy",
+				"access-analyzer:*",
+				"iam:ListAttachedRolePolicies",
+				"lambda:*",
+				"ec2:*",
+				"iam:ListRolePolicies",
+				"iam:GetRolePolicy"
+			],
+			"Resource": "*"
+		}
+	]
+}
